@@ -1,0 +1,24 @@
+h1, h2, h3, h4, h5, h6, p, input, form {
+    font-family: clother, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: white;
+}
+
+form {color: white}
+input {color: white}
+
+.logo-top {
+    max-width: 50%;
+}
+
+.recognize-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sec-top {
+    background-color: #191825;
+}
