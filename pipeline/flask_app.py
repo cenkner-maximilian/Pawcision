@@ -8,6 +8,7 @@ from pipeline.predict import recognize
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__, template_folder=os.path.join(BASE_DIR, "templates"), static_folder=os.path.join(BASE_DIR, "static"))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "temp_storage")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 ALLOWED_EXTENSIONS = ['png', 'jpg', 'jpeg', 'heic']
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 #Checking if provided file is allowed
