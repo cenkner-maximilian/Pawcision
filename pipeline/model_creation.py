@@ -12,11 +12,12 @@ lg.basicConfig(level=lg.INFO, format='%(asctime)s - %(levelname)s - %(message)s'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 #Pipeline Creation
-pipeline = Pipeline([('scaler', StandardScaler()), ("pca", PCA(n_components=0.97)), ("model", SVC(random_state=1, C= 0.5, gamma='scale', kernel='sigmoid'))])
+pipeline = Pipeline([('scaler', StandardScaler()), ("pca", PCA(n_components=0.97)), ("model", SVC(random_state=1, C=1, class_weight={0: 4, 1: 1}, gamma='scale', kernel='rbf'))])
 lg.info("Pipeline created")
 pipeline.fit(X_train, y_train)
 lg.info("Model fitted")
 
+filename= "pawcision_v1-1.pkl"
 #Model Creation
-joblib.dump(pipeline, filename="pawcision_v1.pkl")
-lg.info(f"Model saved as 'pawcision_v1.pkl'. Model score is {pipeline.score(X_test, y_test)}")
+#joblib.dump(pipeline, filename=filename)
+lg.info(f"Model saved as 'pawcision_v1.pkl'. \nCLASSIFICATION REPORT: \n{classification_report(y_test, pipeline.predict(X_test))}")
