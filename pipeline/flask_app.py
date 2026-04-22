@@ -2,7 +2,7 @@
 import os
 from flask import Flask, request, render_template
 from werkzeug.utils import secure_filename
-from predict import recognize
+from pipeline.predict import recognize
 
 #Upload Folder & app basic configuration
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
