@@ -11,10 +11,9 @@ X_cats = []
 X_dogs = []
 y_dogs = []
 y_cats = []
-
-
-for i in os.listdir("/dataset/cats/"):
-        img = Image.open(os.path.abspath(f"/Users/maximiliancenkner/Documents/DofE/skill/Pawcision/dataset/cats/{i}")).convert('L').resize(size)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+for i in os.listdir(os.path.join(BASE_DIR, "../dataset/cats/")):
+        img = Image.open(os.path.abspath(os.path.join(BASE_DIR, f"../dataset/cats/{i}"))).convert('L').resize(size)
         img = np.array(img)
         img = (img - img.min()) / (img.max() - img.min())
         img = exposure.equalize_hist(img)
@@ -23,8 +22,8 @@ for i in os.listdir("/dataset/cats/"):
 X_cats = np.array(X_cats)
 lg.info("X_cats 2D array created")
 
-for i in os.listdir("/dataset/dogs/"):
-    img = Image.open(os.path.abspath(f"/Users/maximiliancenkner/Documents/DofE/skill/Pawcision/dataset/dogs/{i}")).convert('L').resize(size)
+for i in os.listdir(os.path.join(BASE_DIR, "../dataset/dogs/")):
+    img = Image.open(os.path.abspath(os.path.join(BASE_DIR, f"../dataset/dogs/{i}"))).convert('L').resize(size)
     img = np.array(img)
     img = (img - img.min()) / (img.max() - img.min())
     img = exposure.equalize_hist(img)

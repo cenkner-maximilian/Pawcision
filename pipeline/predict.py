@@ -7,7 +7,7 @@ from skimage.feature import hog
 from pillow_heif import register_heif_opener
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-model = jb.load(os.path.join(BASE_DIR, "../models/animanion_v1.pkl"))
+model = jb.load(os.path.join(BASE_DIR, "../models/pawcision_v1.pkl"))
 register_heif_opener()
 def recognize(path):
     features_transformed = []
