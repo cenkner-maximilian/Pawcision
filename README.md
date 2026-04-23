@@ -2,6 +2,7 @@
 <hr>
 
 <h1><a href="https://pawcision.onrender.com">PAWCISION | Precise Recognition</a></h1>
+<p>🇸🇰<a href="README-sk.md">Slovenský preklad (dokumentácia)</a></p>
 <h2>Abstract</h2>
 <p>Pawcision is an educational project comprising of Support Vector Classifier ML model trained on <a href="#dataset">2000 images of dogs & cats</a> and its deployment <a href="https://www.pawcision.onrender.com">here</a>. The aim of the whole project is to give users user-friendly platform to interact with an image recognition model which recognizes whether an image contains a dog or a cat. The model is deployed via Flask on Render.</p>
 
