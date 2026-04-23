@@ -1,11 +1,11 @@
 <a href="https://pawcision.onrender.com"><img src="pipeline/static/brand/logo-full.png"></a>
 <hr>
 
-<h1>PAWCISION | Precise Recognition</h1>
+<h1><a href="https://pawcision.onrender.com">PAWCISION | Precise Recognition</a></h1>
 <h2>Abstract</h2>
 <p>Pawcision is an educational project comprising of Support Vector Classifier ML model trained on <a href="#dataset">2000 images of dogs & cats</a> and its deployment <a href="https://www.pawcision.onrender.com">here</a>. The aim of the whole project is to give users user-friendly platform to interact with an image recognition model which recognizes whether an image contains a dog or a cat. The model is deployed via Flask on Render.</p>
 
-<p>Below is only my decision process. For code research, check out main-2.ipynb.</p>
+<p>For full research code, see main-2.ipynb.</p>
 <h2>Main Project Points</h2>
 <ul>
   <li>Dataset, Data Cleaning & Preprocessing</li>
@@ -34,6 +34,7 @@
   <li>Extract important features using Histogram of Oriented Gradients (HOG)</li>
 </ul>
 
+<p>I chose HOG as a feature extractor because in my previous experiments, raw pixels turned into tabular data weren't enough for the model to classify correctly in at least 70% of cases.</p>
 <br>
 <img width="638" height="421" alt="image" src="https://github.com/user-attachments/assets/0ba87a1d-6710-493b-8a02-bce8a80b23b3" />
 <p><i>Fig. 1 | Shown above is one preprocessed image with HOG representation for humans - The model sees the data differently. (HOG extracts edges of objects in images).</i></p>
@@ -56,7 +57,7 @@
 <img width="1099" height="624" alt="Screenshot 2026-04-22 at 7 38 13 PM" src="https://github.com/user-attachments/assets/ef3e107f-52de-465f-821a-ca005eac0336" />
 <p><i>Fig. 4 | Testing dataset with 1134 columns retained</i></p>
 
-<h2>Base Model: Training & evaluation</h2>
+<h2> 2 | Base Model: Training & evaluation</h2>
 <p>After Data preprocessing and splitting, I decided to use an SVM for classification. I firstly trained a base model with parameters I thought would suit it the best, given what data I've had. The results are below.</p>
 <table border="1" cellpadding="8" cellspacing="0">
     <thead>
@@ -109,7 +110,7 @@
 
 <p>From the results above, I have concluded that It is necessary to adjust model hyperparameters, like C, gamma and also class weights. In this state, the model classified dogs more often, even if a provided image was a cat. This is why i adjusted class weights - the model would get more punished if it misclassified that an image was a dog.</p>
 
-<h3>Advanced Training using GridSearchCV</h3>
+<h2>3 | Utilizing GridSearchCV to find ideal Hyperparameters</h2>
 <p>I have used GridSearchCV to find ideal hyperparameters out of provided ones in the Grid config. My GridSearchCV config looked like this:</p>
 <ul>
     <li><strong>Model:</strong> SVC (random_state=1)</li>
@@ -152,7 +153,7 @@
 
 <p><i>Find out more about SVM hyperparameters like C, gamma and kernel <a href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html">here</a>.</i></p>
 
-<h2>Utilizing GridSearchCV to find ideal Hyperparameters</h2>
+<h3>GridSearchCV Configuration</h3>
 <p>By using Grid above, I've found the ideal hyperparameters: <strong>C=1, class_weight={0: 4, 1: 1}, gamma='scale', kernel='rbf'</strong></p>
 
 <table border="1" cellpadding="8" cellspacing="0">
