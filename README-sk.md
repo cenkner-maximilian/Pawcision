@@ -2,7 +2,7 @@
 <hr>
 
 <h1><a href="https://pawcision.onrender.com">PAWCISION | Precízne rozpoznávanie</a></h1>
-<p>🇸🇰<a href="README-sk.md">Slovenský preklad (dokumentácia)</a></p>
+<p>🇬🇧<a href="README.md">English translation (documentation)</a></p>
 
 <h2>Abstrakt</h2>
 <p>Pawcision je edukačný projekt pozostávajúci z ML modelu typu Support Vector Classifier, ktorý bol natrénovaný na <a href="#dataset">2000 obrázkoch psov a mačiek</a> a následne nasadený <a href="https://www.pawcision.onrender.com">tu</a>. Cieľom projektu je poskytnúť používateľom jednoduchú platformu na interakciu s modelom rozpoznávania obrázkov, ktorý určuje, či obrázok obsahuje psa alebo mačku. Model je nasadený pomocou Flask na platforme Render.</p>
