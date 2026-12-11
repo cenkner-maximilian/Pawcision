@@ -37,6 +37,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
+
 
       - name: Set up Python version
         uses: actions/setup-python@v6
